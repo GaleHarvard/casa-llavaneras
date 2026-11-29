@@ -1,0 +1,17 @@
+{
+ "name": "Archivo de Jose",
+ "short_name": "Archivo",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2b2f5e",
+ "theme_color": "#2b2f5e",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
