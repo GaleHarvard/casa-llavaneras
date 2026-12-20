@@ -1,5 +1,5 @@
 const CASA_VARIANT = self.CASA_VARIANT === "jesus" ? "jesus" : "";
-const CACHE = CASA_VARIANT === "jesus" ? "casa-llavaneras-jesus-ios-v120" : "casa-llavaneras-ios-v120";
+const CACHE = CASA_VARIANT === "jesus" ? "casa-llavaneras-jesus-ios-v120" : "casa-llavaneras-ios-v120-atlas";
 const VERSION = "v120";
 const NEXT = CACHE + "-next";
 const ASSETS = ["./", "./index.html", "./styles.css", "./i18n.js", "./casa-util.js", "./casa-vino.js", "./casa-estado.js", "./casa-inicio.js", "./casa-vinoteca.js", "./casa-bodega.js", "./casa-ficha.js", "./casa-mesa.js", "./casa-bebidas.js", "./casa-gemini.js", "./casa-ajustes.js", "./casa-v86.js", "./casa-v88.js", "./casa-v89.js", "./casa-v90.js", "./casa-v91.js", "./casa-v92.js", "./casa-alta.js", "./casa-v103.js", "./casa-v105.js", "./casa-v109.js", "./casa-v110.js", "./casa-ayuda.js", "./app.js", "./wines.js", "./bodegas.js", "./dossiers.js", "./providers/wineProvider.js", "./pairings.js", "./catalog-i18n.js", "./manifest.json", "./1-ayuda-hoja1.jpg", "./2-ayuda-hoja2.jpg", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./cave-principal.jpg", "./capsula.jpg", "./botella-tinto.jpg", "./botella-blanco.jpg", "./botella-espumoso.jpg", "./vinedo-chateau-margaux.jpg", "./bodega-domaine-georges-roumier.jpg", "./bodega-domaine-cecile-tremblay.jpg", "./bodega-perelada.jpg", "./bodega-schloss-johannisberg.jpg", "./bodega-kuhling-gillot.jpg", "./bodega-cartuxa.jpg", "./bodega-fitapreta.jpg", "./bodega-vila-gale.jpg", "./bodega-casa-ferreirinha.jpg", "./bodega-churchills.jpg", "./bodega-niepoort.jpg", "./bodega-pocas.jpg", "./bodega-quinta-do-bomfim.jpg", "./bodega-quinta-do-crasto.jpg", "./bodega-quinta-do-pessegueiro.jpg", "./bodega-quinta-vale-d-maria.jpg", "./bodega-taylors.jpg", "./bodega-wine-and-soul.jpg", "./bodega-casa-santos-lima.jpg", "./bodega-madeira-wine-company.jpg", "./bodega-ermelinda-freitas.jpg", "./bodega-aveleda.jpg", "./bodega-luis-canas.jpg", "./bodega-garcia-figuero.jpg", "./bodega-pago-de-los-capellanes.jpg", "./bodega-muriel.jpg", "./bodega-chateau-beychevelle.jpg", "./bodega-dominio-del-challao.jpg", "./bodega-descendientes-de-j-palacios.jpg"];
@@ -243,6 +243,8 @@ self.addEventListener("fetch", e => {
   } catch (err) {
     return;
   }
+  // Atlas is a separate document; do not substitute the cached cellar shell.
+  if (/\/atlas-vino\.(html|pdf)$/.test(path)) return;
   if (CASA_VARIANT !== "jesus" && /\/jesus(\/|$)/.test(path)) return;
   if (CASA_VARIANT === "jesus") {
     if (/\/sw\.js$/.test(path)) return;

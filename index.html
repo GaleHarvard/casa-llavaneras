@@ -17,6 +17,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
   <link rel="stylesheet" href="styles.css?v=113" />
+  <style>
+    .atlas-entry{margin:0 0 14px}.atlas-entry a{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 13px;color:#f0cd83;text-decoration:none;background:linear-gradient(120deg,#211810,#120e0c);border:1px solid #73542d;border-radius:13px}.atlas-entry a:focus-visible{outline:2px solid #f0cd83;outline-offset:2px}.atlas-entry svg{width:30px;height:30px;flex:0 0 30px}.atlas-entry b{display:block;font-family:Georgia,serif;font-size:17px;font-weight:600}.atlas-entry small{display:block;font-size:12px;line-height:1.4;margin-top:3px;color:#d3c2a8}.atlas-entry .atlas-arrow{margin-left:auto;font-size:24px;padding-left:3px}.atlas-caves{margin:8px 0 14px}
+  </style>
 </head>
 <body>
   <div class="device">
@@ -53,6 +56,7 @@
             <p class="eyebrow" data-i18n="eyebrow.cellar">Mi Vinoteca</p>
             <h1>Casa Llavaneras</h1>
           </div>
+          <aside class="atlas-entry"><a data-atlas-entry href="atlas-vino.html?lang=es"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M16 8c-4-3-8-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-5-1-9 0-13 3v20M7 11l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-atlas-title>Atlas del vino español</b><small data-atlas-note>17 láminas ilustradas · Vídeo y fuentes</small></span><span class="atlas-arrow" aria-hidden="true">›</span></a></aside>
           <div id="home-kpis" class="kpi-grid"></div>
           <div id="home-featured"></div>
           <div id="home-open"></div>
@@ -78,6 +82,7 @@
             <p data-i18n="caves.sub">Gestión de cava privada</p>
             <i class="crest-rule"></i>
           </header>
+          <aside class="atlas-entry atlas-caves"><a data-atlas-entry href="atlas-vino.html?lang=es"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M16 8c-4-3-8-4-13-3v20c5-1 9 0 13 3 4-3 8-4 13-3V5c-5-1-9 0-13 3v20M7 11l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-atlas-title>Atlas del vino español</b><small data-atlas-note>17 láminas ilustradas · Vídeo y fuentes</small></span><span class="atlas-arrow" aria-hidden="true">›</span></a></aside>
           <div id="caves-list"></div>
           <button class="caves-add" type="button" onclick="openCaveComposer()">
             <span>+</span> <em data-i18n="caves.add">Añadir vinoteca</em>
@@ -621,6 +626,28 @@
         });
       }).catch(() => {});
     }
+  </script>
+  <script>
+    (() => {
+      const labels = {
+        es: ['Atlas del vino español','17 láminas ilustradas · Vídeo y fuentes'],
+        ca: ['Atles del vi espanyol','17 làmines il·lustrades en castellà · Vídeo i fonts'],
+        en: ['Atlas of Spanish wine','17 illustrated plates in Spanish · Video and sources'],
+        fr: ['Atlas du vin espagnol','17 planches illustrées en espagnol · Vidéo et sources'],
+        pt: ['Atlas do vinho espanhol','17 pranchas ilustradas em espanhol · Vídeo e fontes']
+      };
+      const syncAtlas = () => {
+        const base = document.documentElement.lang.toLowerCase().split('-')[0];
+        const lang = Object.hasOwn(labels, base) ? base : 'es';
+        document.querySelectorAll('[data-atlas-entry]').forEach(a => {
+          a.href = 'atlas-vino.html?lang=' + lang;
+          a.querySelector('[data-atlas-title]').textContent = labels[lang][0];
+          a.querySelector('[data-atlas-note]').textContent = labels[lang][1];
+        });
+      };
+      syncAtlas();
+      new MutationObserver(syncAtlas).observe(document.documentElement, {attributeFilter:['lang']});
+    })();
   </script>
 </body>
 </html>
